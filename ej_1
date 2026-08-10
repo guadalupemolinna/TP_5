@@ -1,0 +1,81 @@
+class Punto:
+    def __init__(self, x: float = 0.0, y: float = 0.0):
+        self._x = x
+        self._y = y
+
+    # Getter y Setter para X
+    @property
+    def x(self) -> float:
+        return self._x
+
+    @x.setter
+    def x(self, valor: float):
+        self._x = valor
+
+    # Getter y Setter para Y
+    @property
+    def y(self) -> float:
+        return self._y
+
+    @y.setter
+    def y(self, valor: float):
+        self._y = valor
+
+    def __str__(self) -> str:
+        return f"({self._x}, {self._y})"
+
+
+class ElementoGrafico:
+    def __init__(
+        self,
+        color_hex: str = "#000000",
+        posicion_centro: Punto = None,
+        nombre_capa: str = "Capa Base"
+    ):
+        self._color_hex = color_hex
+        self._posicion_centro = posicion_centro if posicion_centro is not None else Punto()
+        self._nombre_capa = nombre_capa
+
+    # Getter y Setter para colorHex
+    @property
+    def color_hex(self) -> str:
+        return self._color_hex
+
+    @color_hex.setter
+    def color_hex(self, color_hex: str):
+        self._color_hex = color_hex
+
+    # Getter y Setter para posicionCentro
+    @property
+    def posicion_centro(self) -> Punto:
+        return self._posicion_centro
+
+    @posicion_centro.setter
+    def posicion_centro(self, posicion_centro: Punto):
+        if posicion_centro is not None:
+            self._posicion_centro = posicion_centro
+
+    # Getter y Setter para nombreCapa
+    @property
+    def nombre_capa(self) -> str:
+        return self._nombre_capa
+
+    @nombre_capa.setter
+    def nombre_capa(self, nombre_capa: str):
+        self._nombre_capa = nombre_capa
+
+  
+    def mover_a(self, nuevo_destino: Punto):
+        if nuevo_destino is not None:
+            self._posicion_centro = nuevo_destino
+
+    def __str__(self) -> str:
+        return (
+            f"ElementoGrafico [Capa: '{self._nombre_capa}', "
+            f"Color: '{self._color_hex}', "
+            f"Centro: {self._posicion_centro}]"
+        )
+
+
+
+
