@@ -26,18 +26,18 @@ class Rectangulo(ElementoGrafico): # subclase Rectangulo que herede de ElementoG
     def __str__(self) -> str:
         return f"{super().__str__()} -> Rectángulo [Lado Menor: {self._lado_menor}, Lado Mayor: {self._lado_mayor}]"
 
-    def calcular_area(self) -> float:   #Agregue los métodos calcularArea() y calcularPerimetro().##
+    def calcular_area(self) -> float:   #Agregue los métodos calcularArea() y calcularPerimetro()##
         return self._lado_menor * self._lado_mayor
 
     def calcular_perimetro(self) -> float:
         return 2 * (self._lado_menor + self._lado_mayor)
 
     def escalar(self, factor: float): ##Agregue el método escalar##
-        if factor > 0:                               #si el factor es <= 0 la figura desaparece (área 0 #                                    
-            self._lado_menor *= factor                # o da dimensiones negativas que no existen. Solo escalamos si es > 0.#
+        if factor > 0:                               #si el factor es <= 0 la figura desaparece (area 0 #                                    
+            self._lado_menor *= factor                # o da dimensiones negativas que no existen. Solo escalamos si es > 0#
             self._lado_mayor *= factor
             
-class Elipse(ElementoGrafico): ##Defina la subclase Elipse que herede de ElementoGrafico con los atributos radioMayor (R) y radioMenor (r).##
+class Elipse(ElementoGrafico): ##Defina la subclase Elipse que herede de ElementoGrafico con los atributos radioMayor (R) y radioMenor (r)##
     def __init__(self, color_hex: str = "#000000", posicion_centro: Punto = None, nombre_capa: str = "Elipse", radio1: float = 1.0, radio2: float = 2.0):
         super().__init__(color_hex, posicion_centro, nombre_capa)
 
